@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dahira Touba Médecine – Gestion des inscriptions</title>
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Styles custom -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- QR & PDF libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+
+<body class="bg-gray-100">
+
+    <div class="max-w-6xl mx-auto p-5">
+
+        <h1 class="text-3xl font-bold text-teal-700 mb-6 text-center">
+            Dahira Touba Médecine — Gestion des Inscriptions
+        </h1>
+
+        <!-- Navigation -->
+        <nav class="flex gap-4 justify-center mb-6">
+            <button class="navBtn" data-target="loginSection">Connexion</button>
+            <button class="navBtn" data-target="signupSection">Inscription</button>
+            <button class="navBtn" data-target="userSection">Mon Profil</button>
+            <button class="navBtn" data-target="adminSection">Admin</button>
+        </nav>
+
+        <!-- 💠 Section Connexion -->
+        <section id="loginSection" class="pageSection">
+            <div class="card">
+                <h2 class="title">Connexion</h2>
+
+                <div class="space-y-3">
+                    <input id="loginUser" placeholder="Téléphone ou Email" class="input">
+                    <input id="loginPass" placeholder="Mot de passe" type="password" class="input">
+
+                    <button id="btnLogin" class="btn-primary w-full">Se connecter</button>
+                    <button id="btnLogout" class="btn-secondary w-full hidden">Se déconnecter</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 💠 Section Inscription -->
+        <section id="signupSection" class="pageSection hidden">
+            <div class="card">
+                <h2 class="title">Inscription complète</h2>
+
+                <form id="regForm" class="space-y-6">
+
+                    <!-- 1. Informations personnelles -->
+                    <fieldset class="fieldset">
+                        <legend>Informations personnelles</legend>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <input id="nom" required placeholder="Nom" class="input">
+                            <input id="prenom" required placeholder="Prénom" class="input">
+                        </div>
+
+                        <input id="dob" type="date" placeholder="Date de naissance" class="input">
+
+                        <input id="lieu_naiss" placeholder="Lieu de naissance" class="input">
+
+                        <select id="sexe" class="input">
+                            <option value="">Sexe</option>
+                            <option>Homme</option>
+                            <option>Femme</option>
+                        </select>
+
+                        <input id="nationalite" placeholder="Nationalité" class="input">
+
+                        <input id="tel" required placeholder="Téléphone (WhatsApp)" class="input">
+                        <input id="email" placeholder="Email" class="input">
+
+                        <input id="adresse" placeholder="Adresse complète" class="input">
+                    </fieldset>
+
+                    <!-- 2. Informations religieuses -->
+                    <fieldset class="fieldset">
+                        <legend>Informations religieuses</legend>
+
+                        <select id="statut_dahira" class="input">
+                            <option value="">Statut Dahira</option>
+                            <option>Membre interne</option>
+                            <option>Membre externe</option>
+                            <option>Sympathisant</option>
+                        </select>
+
+                        <select id="confrerie" class="input">
+                            <option value="">Appartenance confrérique</option>
+                            <option>Mouride</option>
+                            <option>Autre</option>
+                        </select>
+
+                        <input id="serigne" placeholder="Nom du Serigne référent" class="input">
+
+                        <label class="block text-sm mb-1">Photo (pour badge)</label>
+                        <input id="photo" type="file" accept="image/*" class="input">
+                    </fieldset>
+
+                    <!-- 3. Académique -->
+                    <fieldset class="fieldset">
+                        <legend>Informations académiques / professionnelles</legend>
+
+                        <select id="statut" class="input">
+                            <option>Étudiant en médecine</option>
+                            <option>Médecin</option>
+                            <option>Étudiant autre filière santé</option>
+                            <option>Professionnel externe</option>
+                        </select>
+
+                        <input id="universite" placeholder="Université / Institution" class="input">
+                        <input id="niveau" placeholder="Niveau d'étude" class="input">
+                        <input id="specialite" placeholder="Spécialité" class="input">
+
+                        <input id="annee_diplome" type="number" placeholder="Année diplôme" class="input">
+                    </fieldset>
+
+                    <!-- 4. Engagement -->
+                    <fieldset class="fieldset">
+                        <legend>Engagement Dahira</legend>
+
+                        <input id="disponibilites" placeholder="Disponibilités" class="input">
+                        <input id="competences" placeholder="Compétences" class="input">
+                        <input id="domaine" placeholder="Domaine d'engagement" class="input">
+                    </fieldset>
+
+                    <!-- 5. Informations administratives -->
+                    <fieldset class="fieldset">
+                        <legend>Informations administratives</legend>
+
+                        <input id="num_piece" required placeholder="Numéro de pièce d'identité" class="input">
+                        <input id="date_emission" type="date" class="input">
+                        <input id="nin" placeholder="NIN (optionnel)" class="input">
+                    </fieldset>
+
+                    <!-- 6. Consentement -->
+                    <fieldset class="fieldset">
+                        <legend>Consentement</legend>
+
+                        <label class="flex items-center gap-2">
+                            <input id="consent" type="checkbox">
+                            <span>J’autorise l'utilisation de mes informations pour le Dahira</span>
+                        </label>
+
+                        <input id="signature" required placeholder="Signature (Nom complet)" class="input">
+                    </fieldset>
+
+                    <!-- 7. Compte utilisateur -->
+                    <fieldset class="fieldset">
+                        <legend>Création de compte</legend>
+
+                        <input id="password" type="password" required placeholder="Mot de passe" class="input">
+                        <input id="password2" type="password" required placeholder="Confirmer mot de passe"
+                            class="input">
+                    </fieldset>
+
+                    <button class="btn-primary w-full">Valider l'inscription</button>
+
+                </form>
+            </div>
+        </section>
+
+        <!-- 💠 Profil utilisateur -->
+        <section id="userSection" class="pageSection hidden">
+            <div class="card">
+                <h2 class="title">Mon Profil</h2>
+
+                <div id="userProfile" class="text-sm"></div>
+
+                <h3 class="mt-4 font-semibold text-teal-600">Mon badge</h3>
+
+                <div id="badgeArea" class="border p-4 rounded bg-white mt-2"></div>
+
+                <button id="btnPrintBadge" class="btn-secondary mt-3">Imprimer Badge</button>
+                <button id="btnPdfBadge" class="btn-primary mt-3">Télécharger PDF</button>
+            </div>
+        </section>
+
+        <!-- 💠 Admin -->
+        <section id="adminSection" class="pageSection hidden">
+            <div class="card">
+                <h2 class="title">Panel Admin</h2>
+
+                <button id="adminLogin" class="btn-primary mb-4">Connexion Admin</button>
+
+                <div id="adminControls" class="hidden">
+                    <button id="adminShowList" class="btn-secondary">Voir inscriptions</button>
+                    <button id="adminExportCSV" class="btn-primary">Exporter CSV</button>
+                    <button id="adminClearAll" class="btn-danger">Tout supprimer</button>
+
+                    <table id="adminTable" class="w-full mt-4 text-sm"></table>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
